@@ -1,69 +1,197 @@
 import Image from "next/image";
+import Link from "next/link";
+import Demo from "./components/Demo";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main id="home">
+      <section className="intro wrap">
+        <div className="hero-copy">
+          <h1>
+            Chat grup ramai?
+            <br />
+            <span>
+              Pijar rangkum.
+              <svg preserveAspectRatio="none">
+                <use href="#mark" />
+              </svg>
+              <svg className="rays" viewBox="0 0 42 42">
+                <use href="#rays" />
+              </svg>
+            </span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p>
+            Ubah ratusan pesan grup WhatsApp jadi ringkasan singkat, daftar
+            tugas, dan jadwal yang jelas.
+          </p>
+          <div className="actions">
+            <Link className="btn yellow" href="/ringkas">
+              Ringkas sekarang{" "}
+              <svg className="arrow">
+                <use href="#arrow" />
+              </svg>
+            </Link>
+            <a className="demo-link" href="#demo">
+              <svg aria-hidden="true">
+                <use href="#play" />
+              </svg>
+              Lihat demo
+            </a>
+          </div>
+          <div className="support">
+            <svg aria-hidden="true">
+              <use href="#lock" />
+            </svg>
+            Tanpa login. Chat tetap di perangkatmu.
+          </div>
+        </div>
+        <div className="art">
+          <Image
+            src="/maskot-pijar.webp"
+            width={1402}
+            height={1122}
+            unoptimized
+            preload
+            alt="Maskot Pijar membawa pensil dan catatan berisi tiga poin penting"
+          />
+        </div>
+      </section>
+      <Demo />
+      <section id="fitur" className="wrap zone">
+        <h2>
+          Yang penting, <em>tercatat.</em>
+        </h2>
+        <div className="features">
+          <article>
+            <svg aria-hidden="true">
+              <use href="#chat-symbol" />
+            </svg>
+            <h3>Cek pesan asli</h3>
+            <p>
+              Pilih satu poin ringkasan untuk melihat siapa yang mengirim pesan
+              dan kapan.
+            </p>
+          </article>
+          <article>
+            <svg aria-hidden="true">
+              <use href="#tick" />
+            </svg>
+            <h3>Centang tugas</h3>
+            <p>
+              Lihat tugas di satu tempat. Tandai yang sudah selesai sebelum
+              mengunduh daftarnya.
+            </p>
+          </article>
+          <article>
+            <svg aria-hidden="true">
+              <use href="#book" />
+            </svg>
+            <h3>Simpan hasil</h3>
+            <p>
+              Unduh ringkasan sebagai TXT atau simpan daftar pengirim dalam
+              format CSV.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section id="cara-kerja" className="wrap zone split">
+        <div>
+          <h2>
+            Mulai dari <em>mana?</em>
+          </h2>
+          <Link className="btn yellow" href="/ringkas">
+            Coba sekarang{" "}
+            <svg className="arrow">
+              <use href="#arrow" />
+            </svg>
+          </Link>
+        </div>
+        <ol>
+          <li>
+            <h3>Ekspor obrolan</h3>
+            <p>
+              Di WhatsApp, pilih Ekspor chat lalu Tanpa media. Kalau hasilnya
+              ZIP, keluarkan dulu file TXT di dalamnya.
+            </p>
+          </li>
+          <li>
+            <h3>Masukkan chat ke Pijar</h3>
+            <p>
+              Pilih file TXT atau tempel pesan. Gunakan percakapan yang kamu
+              punya izin untuk olah.
+            </p>
+          </li>
+          <li>
+            <h3>Baca dan cek hasilnya</h3>
+            <p>
+              Tekan Ringkas chat. Buka sumber untuk mengecek keputusan, jadwal,
+              atau orang yang bertugas.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section id="privasi" className="wrap note">
+        <svg aria-hidden="true">
+          <use href="#lock" />
+        </svg>
+        <div>
+          <h2>
+            Chatmu tetap <em>milikmu.</em>
+          </h2>
+          <p>
+            Pijar mengolah chat di browser ini. Isi pesan tidak dikirim ke
+            server. Hapus sesi atau muat ulang halaman untuk mengosongkan ruang
+            kerja. File unduhan dan model AI yang tersimpan tetap ada di
+            perangkatmu.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+      <section id="faq" className="wrap zone split">
+        <h2>
+          Sering <em>ditanya</em>
+        </h2>
+        <div className="questions">
+          <details>
+            <summary>Apakah perlu daftar atau bayar?</summary>
+            <p>
+              Gratis, tanpa akun. Gunakan contoh grup untuk mencoba atau
+              masukkan chat sendiri.
+            </p>
+          </details>
+          <details>
+            <summary>Apakah Pijar membaca WhatsApp saya?</summary>
+            <p>
+              Pijar hanya mengolah teks yang kamu tempel atau file TXT yang kamu
+              pilih. Pijar tidak terhubung ke akun WhatsApp.
+            </p>
+          </details>
+          <details>
+            <summary>Bagaimana Pijar memilih pesan?</summary>
+            <p>
+              Mode Cepat mengenali kata kunci bahasa Indonesia dan memilih
+              hingga 12 pesan penting. Selalu cek pesan sumber untuk memastikan
+              konteks.
+            </p>
+          </details>
+          <details>
+            <summary>Bagaimana cara mencoba AI?</summary>
+            <p>
+              Setelah menekan Ringkas chat, pilih Coba AI privat. WebLLM
+              menjalankan Qwen 2.5 1.5B langsung di perangkat yang mendukung
+              WebGPU dan FP16. Unduhan awal sekitar 880 MB dari Hugging Face dan
+              GitHub. Browser bisa memakai kembali model selama cache masih
+              tersedia. Pilih Hapus model untuk mengosongkan cache model.
+            </p>
+          </details>
+          <details>
+            <summary>Siapa saja yang muncul di CSV?</summary>
+            <p>
+              Hanya pengirim yang terlihat di teks percakapan. Nomor hanya
+              tersedia bila tercantum sebagai pengirim.
+            </p>
+          </details>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
